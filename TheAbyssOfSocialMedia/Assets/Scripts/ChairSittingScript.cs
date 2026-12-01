@@ -55,7 +55,6 @@ public class ChairSitController : MonoBehaviour
     {
         if (exitVRAction != null && exitVRAction.action.WasPressedThisFrame())
         {
-            Debug.Log("N apasat! isSitting = " + isSitting);
             if (isSitting) StandUp();
         }
 
@@ -63,7 +62,6 @@ public class ChairSitController : MonoBehaviour
 
         if (Keyboard.current != null && Keyboard.current[exitKey].wasPressedThisFrame)
         {
-            Debug.Log("E apasat! Ma ridic.");
             StandUp();
         }
     }
@@ -76,7 +74,6 @@ public class ChairSitController : MonoBehaviour
 
     private void OnExitVRPerformed(InputAction.CallbackContext ctx)
     {
-        Debug.Log("Buton VR apasat! isSitting = " + isSitting);
         if (isSitting)
             StandUp();
     }
