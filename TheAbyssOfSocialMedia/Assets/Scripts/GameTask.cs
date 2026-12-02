@@ -1,6 +1,6 @@
 using UnityEngine;
-using UnityEngine.UI;       
-using UnityEngine.Events;   
+using UnityEngine.UI;       // Necesar pentru componenta Toggle
+using UnityEngine.Events;   // Necesar pentru UnityEvent
 
 public class GameTask : MonoBehaviour
 {
@@ -38,14 +38,14 @@ public class GameTask : MonoBehaviour
 
         
         
-        
+        // Anunțăm TaskManager-ul că am terminat
         if (TaskManager.Instance != null)
         {
             TaskManager.Instance.RegisterTaskCompletion(this);
         }
         else
         {
-            Debug.LogWarning("Nu am gasit Task Manager-ul!");
+            Debug.LogWarning("Nu am găsit TaskManager în scenă! Task-ul s-a bifat pe tablă, dar progresul global nu a fost înregistrat.");
         }
     }
 }
