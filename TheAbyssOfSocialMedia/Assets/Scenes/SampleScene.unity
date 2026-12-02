@@ -731,6 +731,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Carte
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 874311ae0db14034e9cd4ee95e3af7a2, type: 3}
+      propertyPath: m_TagString
+      value: Book
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: -8700617353114198275, guid: 874311ae0db14034e9cd4ee95e3af7a2, type: 3}
@@ -1893,6 +1897,70 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.9999999, y: 1.9999998, z: 37.044292}
   m_Center: {x: 0, y: -0.00000014518585, z: 17.522121}
+--- !u!114 &141160221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141160212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d513fd1d78e4b347827b2c7d8820a1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShelfTrigger
+  requiredTag: Book
+  bookTask: {fileID: 1496651294}
+--- !u!1 &178094295
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 178094296}
+  - component: {fileID: 178094297}
+  m_Layer: 0
+  m_Name: TaskManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &178094296
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 178094295}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.69067055, y: -0.15157294, z: -0.15157293, w: 0.6906704}
+  m_LocalPosition: {x: -1.2530562, y: 0.48, z: -1.0039158}
+  m_LocalScale: {x: 26.030443, y: 26.030447, z: 26.03045}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1496651293}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &178094297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 178094295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 549f442c56b62664bb195c2f69aa3fa6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  allTasks:
+  - {fileID: 1496651294}
+  onAllTasksCompleted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &178310486
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3877,6 +3945,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0, y: 1.9999998, z: 41.11734}
   m_Center: {x: 0.99999994, y: -0.00000014662061, z: 19.558664}
+--- !u!114 &522232005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 522231993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d513fd1d78e4b347827b2c7d8820a1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShelfTrigger
+  requiredTag: Book
+  bookTask: {fileID: 1496651294}
 --- !u!1001 &523586935
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6222,24 +6304,36 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8391222552659086748, guid: ab7333b8142860b41b9aa8855f13c103, type: 3}
       insertIndex: -1
       addedObject: {fileID: 522232001}
+    - targetCorrespondingSourceObject: {fileID: -8391222552659086748, guid: ab7333b8142860b41b9aa8855f13c103, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 522232005}
     - targetCorrespondingSourceObject: {fileID: -516098083770646512, guid: ab7333b8142860b41b9aa8855f13c103, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1722600023}
     - targetCorrespondingSourceObject: {fileID: -516098083770646512, guid: ab7333b8142860b41b9aa8855f13c103, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1722600027}
+    - targetCorrespondingSourceObject: {fileID: -516098083770646512, guid: ab7333b8142860b41b9aa8855f13c103, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1722600028}
     - targetCorrespondingSourceObject: {fileID: 8416272007918961125, guid: ab7333b8142860b41b9aa8855f13c103, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1225528971}
     - targetCorrespondingSourceObject: {fileID: 8416272007918961125, guid: ab7333b8142860b41b9aa8855f13c103, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1225528975}
+    - targetCorrespondingSourceObject: {fileID: 8416272007918961125, guid: ab7333b8142860b41b9aa8855f13c103, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1225528976}
     - targetCorrespondingSourceObject: {fileID: -7146521406498821007, guid: ab7333b8142860b41b9aa8855f13c103, type: 3}
       insertIndex: -1
       addedObject: {fileID: 141160216}
     - targetCorrespondingSourceObject: {fileID: -7146521406498821007, guid: ab7333b8142860b41b9aa8855f13c103, type: 3}
       insertIndex: -1
       addedObject: {fileID: 141160220}
+    - targetCorrespondingSourceObject: {fileID: -7146521406498821007, guid: ab7333b8142860b41b9aa8855f13c103, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 141160221}
     - targetCorrespondingSourceObject: {fileID: -7640558969779515294, guid: ab7333b8142860b41b9aa8855f13c103, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1047065520}
@@ -7635,6 +7729,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.9999999, y: 1.9999998, z: 38.834854}
   m_Center: {x: 0, y: -0.0000001458166, z: 18.417429}
+--- !u!114 &1225528976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1225528967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d513fd1d78e4b347827b2c7d8820a1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShelfTrigger
+  requiredTag: Book
+  bookTask: {fileID: 1496651294}
 --- !u!4 &1234651250 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5ea57c7be76ce934ea777e09b4f7a9bb, type: 3}
@@ -9080,6 +9188,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1485851386}
   m_CullTransparentMesh: 1
+--- !u!1 &1496651292
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1496651293}
+  - component: {fileID: 1496651294}
+  m_Layer: 0
+  m_Name: BookTask
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1496651293
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1496651292}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 178094296}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1496651294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1496651292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7e4c7362dd8f734a808e30efdb11f56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  boardToggle: {fileID: 1688687296}
+  isCompleted: 0
 --- !u!1001 &1504858096
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10522,6 +10676,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.9999999, y: 1.9999998, z: 38.579075}
   m_Center: {x: 0, y: -0.0000001457265, z: 18.289543}
+--- !u!114 &1722600028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1722600019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d513fd1d78e4b347827b2c7d8820a1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShelfTrigger
+  requiredTag: Book
+  bookTask: {fileID: 1496651294}
 --- !u!1001 &1725465827
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13627,6 +13795,7 @@ SceneRoots:
   - {fileID: 713103112}
   - {fileID: 221733311}
   - {fileID: 1591694124}
+  - {fileID: 178094296}
   - {fileID: 179471523}
   - {fileID: 178310486}
   - {fileID: 1599421526}
