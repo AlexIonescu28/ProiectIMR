@@ -20,7 +20,7 @@ public class ProfilingFormController : MonoBehaviour
         public string[] answers;
         public bool allowMultiple;
         public QuestionCategory category;
-        public int exclusiveOptionIndex; // -1 daca nu exista optiune de tip "Niciunul"
+        public int exclusiveOptionIndex;
     }
 
     [Header("Date Profil (ScriptableObject)")]
@@ -36,7 +36,7 @@ public class ProfilingFormController : MonoBehaviour
     [Header("Elemente Formular")]
     public TMP_Text questionTextUI;
     public TMP_Text questionTypeTextUI;
-    public Button[] answerButtons; // Trage cele 9 butoane (A -> I)
+    public Button[] answerButtons;
     public Button backButton;
     public Button continueButton;
 
@@ -58,7 +58,6 @@ public class ProfilingFormController : MonoBehaviour
 
         BuildQuestions();
 
-        // Gaseste automat componentele TMP_Text din interiorul fiecarui buton
         answerButtonTexts = new TMP_Text[answerButtons.Length];
         for (int i = 0; i < answerButtons.Length; i++)
         {
@@ -73,7 +72,6 @@ public class ProfilingFormController : MonoBehaviour
         if (continueButton != null)
             continueButton.onClick.AddListener(OnContinueClicked);
 
-        // Stare initiala: monitor oprit
         if (powerLED != null) powerLED.SetActive(false);
         if (screenOffPanel != null) screenOffPanel.SetActive(true);
         if (formPanel != null) formPanel.SetActive(false);
