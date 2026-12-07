@@ -84,53 +84,53 @@ public class ProfilingFormController : MonoBehaviour
         savedSelections.Clear();
 
         AddQuestion(
-            "Cum îți place cel mai mult să-ți petreci timpul liber?",
-            new[] { "Sport / Mișcare", "Filme & Seriale", "Gaming", "Muzică", "Citit", "Ieșiri cu prietenii", "Activități creative", "Călătorii / Natură" },
+            "How do you most enjoy spending your free time?",
+            new[] { "Sports / Fitness", "Movies & TV", "Gaming", "Music", "Reading", "Hanging out", "Creative hobbies", "Travel / Nature" },
             true, QuestionCategory.LikedTags);
 
         AddQuestion(
-            "Ce sporturi urmărești sau practici cu plăcere?",
-            new[] { "Fotbal", "Baschet", "Tenis", "Formula 1 / Auto", "Sporturi de contact", "Sală / Alergare", "Ciclism / Drumeții", "Niciunul" },
+            "Which sports do you enjoy watching or playing?",
+            new[] { "Football", "Basketball", "Tennis", "F1 / Motorsport", "Combat sports", "Gym / Running", "Cycling / Hiking", "None" },
             true, QuestionCategory.LikedTags, exclusiveIndex: 7);
 
         AddQuestion(
-            "Ce genuri de filme sau seriale preferi?",
-            new[] { "Comedie", "Horror", "Thriller / Psihologic", "Acțiune", "SF", "Fantasy", "Romantice", "Documentare" },
+            "What movie or TV genres do you prefer?",
+            new[] { "Comedy", "Horror", "Thriller / Psych", "Action", "Sci-Fi", "Fantasy", "Romance", "Documentaries" },
             true, QuestionCategory.LikedTags);
 
         AddQuestion(
-            "Ce fel de muzică asculți cel mai des?",
-            new[] { "Pop", "Rap / Trap", "Rock", "Electronică", "Latino", "Manele", "Jazz / Clasică", "Altceva" },
+            "What kind of music do you listen to most?",
+            new[] { "Pop", "Rap / Trap", "Rock", "Electronic", "Latin", "R&B / Soul", "Jazz / Classical", "Other" },
             true, QuestionCategory.LikedTags);
 
         AddQuestion(
-            "Ce tip de jocuri îți place să joci?",
-            new[] { "Shooter / FPS", "RPG / Poveste", "Sport / Racing", "Strategie", "Horror", "Casual / Mobil", "Nu mă joc" },
+            "What type of games do you like to play?",
+            new[] { "Shooter / FPS", "RPG / Story", "Sports / Racing", "Strategy", "Horror", "Casual / Mobile", "I don't game" },
             true, QuestionCategory.LikedTags, exclusiveIndex: 6);
 
         AddQuestion(
-            "Despre ce subiecte ai putea vorbi ore întregi?",
-            new[] { "Mașini", "Tehnologie", "Animale", "Modă / Beauty", "Istorie", "Psihologie", "Spațiu / Știință", "Călătorii", "Mâncare / Gătit" },
+            "What topics could you talk about for hours?",
+            new[] { "Cars", "Technology", "Animals", "Fashion / Beauty", "History", "Psychology", "Space / Science", "Travel", "Food / Cooking" },
             true, QuestionCategory.LikedTags);
 
         AddQuestion(
-            "Ce fel de umor te face să râzi?",
-            new[] { "Sarcasm", "Viața de zi cu zi", "Umor absurd", "Parodii", "Jocuri de cuvinte", "Meme-uri clasice" },
+            "What kind of humor makes you laugh?",
+            new[] { "Sarcasm", "Everyday life", "Absurd humor", "Parodies", "Wordplay / Puns", "Classic memes" },
             true, QuestionCategory.HumorStyles);
 
         AddQuestion(
-            "Ce subiecte NU te atrag deloc?",
-            new[] { "Sport", "Politică / Știri", "Modă / Beauty", "Gaming", "Horoscop / Bârfe", "Mașini", "Tehnologie", "Horror", "Nimic anume" },
+            "Which topics do NOT interest you at all?",
+            new[] { "Sports", "Politics / News", "Fashion / Beauty", "Gaming", "Gossip / Horoscope", "Cars", "Technology", "Horror", "Nothing specific" },
             true, QuestionCategory.DislikedTags, exclusiveIndex: 8);
 
         AddQuestion(
-            "Când ai o pauză de 5 minute, ce verifici prima dată?",
-            new[] { "Grupuri", "Like-uri / Reacții", "Știri / Noutăți", "Clipuri noi", "Reduceri / Oferte", "Mesaje private" },
+            "When you have a 5-minute break, what do you check first?",
+            new[] { "Group chats", "Likes / Reactions", "News / Updates", "New videos", "Deals / Discounts", "Direct messages" },
             true, QuestionCategory.NotificationTriggers);
 
         AddQuestion(
-            "Cât timp petreci zilnic pe telefon?",
-            new[] { "Sub 1 oră", "1–3 ore", "3–5 ore", "Peste 5 ore" },
+            "How much time do you spend on your phone daily?",
+            new[] { "Under 1 hour", "1–3 hours", "3–5 hours", "Over 5 hours" },
             false, QuestionCategory.DailyUsage);
     }
 
@@ -170,8 +170,8 @@ public class ProfilingFormController : MonoBehaviour
 
         if (questionTypeTextUI != null)
         {
-            string tip = q.allowMultiple ? "Variante multiple" : "Variantă unică";
-            questionTypeTextUI.text = $"Tip: {tip}  ({index + 1}/{questions.Count})";
+            string typeLabel = q.allowMultiple ? "Multiple choice" : "Single choice";
+            questionTypeTextUI.text = $"Type: {typeLabel}  ({index + 1}/{questions.Count})";
         }
 
         for (int i = 0; i < answerButtons.Length; i++)
@@ -211,7 +211,6 @@ public class ProfilingFormController : MonoBehaviour
             }
             else
             {
-                // Daca apasa pe "Niciunul" / "Nu ma joc" / "Nimic anume", deselecteaza restul
                 if (answerIndex == q.exclusiveOptionIndex)
                     currentSelection.Clear();
                 else if (q.exclusiveOptionIndex != -1)
@@ -226,7 +225,6 @@ public class ProfilingFormController : MonoBehaviour
             currentSelection.Add(answerIndex);
         }
 
-        // Actualizeaza culorile butoanelor vizibile
         for (int i = 0; i < q.answers.Length && i < answerButtons.Length; i++)
         {
             answerButtons[i].image.color = currentSelection.Contains(i) ? selectedColor : normalColor;
@@ -262,7 +260,7 @@ public class ProfilingFormController : MonoBehaviour
     {
         if (userProfile == null)
         {
-            Debug.LogWarning("UserProfileData nu este asignat in Inspector!");
+            Debug.LogWarning("UserProfileData is not assigned in the Inspector!");
             return;
         }
 
@@ -298,13 +296,13 @@ public class ProfilingFormController : MonoBehaviour
                         break;
 
                     case QuestionCategory.DailyUsage:
-                        userProfile.dailyUsageLevel = ansIdx + 1; // 1..4
+                        userProfile.dailyUsageLevel = ansIdx + 1;
                         break;
                 }
             }
         }
 
         userProfile.isCompleted = true;
-        Debug.Log("Profil salvat cu succes:\n" + JsonUtility.ToJson(userProfile, true));
+        Debug.Log("Profile saved successfully:\n" + JsonUtility.ToJson(userProfile, true));
     }
 }

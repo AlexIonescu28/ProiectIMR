@@ -13,13 +13,10 @@ public class ChairSitController : MonoBehaviour
 
     [Header("Puncte de pozitionare")]
     public Transform sitPoint;
-    [Tooltip("Pune-l pe podea (Y = 0), lângă sau în spatele scaunului.")]
     public Transform standPoint;
 
     [Header("Iesire (Ridicare)")]
-    [Tooltip("Apasa E pe tastatura pentru a te ridica de pe scaun")]
     public Key exitKey = Key.E;
-    [Tooltip("SecondaryButton din controller (Tasta N) pentru a te ridica de pe scaun")]
     public InputActionReference exitVRAction;
 
     private bool isSitting = false;
