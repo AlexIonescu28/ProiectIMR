@@ -21,6 +21,8 @@ public class EmailTask : MonoBehaviour
 
     public float delay = 2.5f;
 
+    public GameTask sortEmailsTask;
+
     private int currentEmailIndex = 0;
 
     [Header("Elemente Text din EmailPanel (TextMeshPro)")]
@@ -96,6 +98,11 @@ public class EmailTask : MonoBehaviour
             if (senderText != null) senderText.text = "";
             if (subjectText != null) subjectText.text = "Inbox gol";
             if (bodyText != null) bodyText.text = "Ai parcurs toate email-urile!";
+
+            if (sortEmailsTask != null)
+            {
+                sortEmailsTask.CompleteTask();
+            }
         }
     }
 
