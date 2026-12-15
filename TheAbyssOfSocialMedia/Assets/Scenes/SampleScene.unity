@@ -8576,7 +8576,7 @@ Transform:
   m_GameObject: {fileID: 933150515}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.03, y: 0.96, z: -7.52}
+  m_LocalPosition: {x: -0.998, y: 1.607, z: -7.52}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8601,8 +8601,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.28082806, y: 1, z: 1.9921541}
-  m_Center: {x: -0.35958597, y: 0, z: 3.9236307}
+  m_Size: {x: 0.28082806, y: 1.5933589, z: 1.8245317}
+  m_Center: {x: -0.35958597, y: -0.29667854, z: 4.007442}
 --- !u!114 &933150518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13246,7 +13246,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 510e9f903bf0f8c4fb15ad19787d8dc5, type: 2}
     - target: {fileID: 919132149155446097, guid: 5edbd652a426ed644bad0719a6b373de, type: 3}
       propertyPath: m_Name
-      value: Masa_Colt
+      value: OrnamentZone
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
